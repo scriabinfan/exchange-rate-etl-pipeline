@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: stg_exchange_rates
+    description: "Cleaned staging model for exchange-rate data."
+    columns:
+      - name: rate_date
+        tests:
+          - not_null
+
+      - name: base_currency
+        tests:
+          - not_null
+
+      - name: target_currency
+        tests:
+          - not_null
+
+      - name: exchange_rate
+        tests:
+          - not_null
+
+  - name: mart_latest_exchange_rates
+    description: "Latest available exchange rate for each base and target currency pair."
+    columns:
+      - name: rate_date
+        tests:
+          - not_null
+
+      - name: base_currency
+        tests:
+          - not_null
+
+      - name: target_currency
+        tests:
+          - not_null
+
+      - name: exchange_rate
+        tests:
+          - not_null
+  
+  - name: mart_exchange_rate_changes
+    description: "Exchange-rate changes compared with the previous available rate."
+    columns:
+      - name: rate_date
+        tests:
+          - not_null
+      - name: base_currency
+        tests:
+          - not_null
+      - name: target_currency
+        tests:
+          - not_null
+      - name: currency_pair
+        tests:
+          - not_null
+      - name: exchange_rate
+        tests:
+          - not_null
