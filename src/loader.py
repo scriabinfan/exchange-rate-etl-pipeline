@@ -2,19 +2,15 @@
 import pandas as pd
 import psycopg2
 from src.config import AppConfig
+from src.database import PostgresConnection
 
 class PostgresLoader:
     def __init__(self, config: AppConfig):
         self.config = config
+        self.database = PostgresConnection(config)
 
     def _connect(self):
-        return psycopg2.connect(
-            host=self.config.postgres_host,
-            port=self.config.postgres_port,
-            dbname=self.config.postgres_db,
-            user=self.config.postgres_user,
-            password=self.config.postgres_password,
-        )
+        return self.database.connect()
 
     def create_table_if_not_exists(self) -> None:
         create_table_query = """

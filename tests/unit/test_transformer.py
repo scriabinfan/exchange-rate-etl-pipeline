@@ -1,7 +1,6 @@
 # test/unit/test_transformer.py
 from src.transformer import ExchangeRateTransformer
 
-
 def test_transform_exchange_rates_returns_expected_rows():
     raw_data = {
         "amount": 1.0,
