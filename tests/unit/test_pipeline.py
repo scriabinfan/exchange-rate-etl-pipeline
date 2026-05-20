@@ -1,9 +1,15 @@
-# test/unit/test_transformer.py
+# tests/unit/test_pipeline.py
+
 import pandas as pd
+
 from src.pipeline import ETLPipeline
 
+
 class FakeExtractor:
+    """Fake extractor used to test the pipeline without calling the real API."""
+
     def extract(self):
+        """Return a small sample API-like response."""
         return {
             "amount": 1.0,
             "base": "EUR",
@@ -15,7 +21,10 @@ class FakeExtractor:
 
 
 class FakeTransformer:
+    """Fake transformer used to control the output passed through the pipeline."""
+
     def transform(self, raw_data):
+        """Convert the sample raw data into a one-row DataFrame."""
         return pd.DataFrame(
             [
                 {
@@ -27,14 +36,21 @@ class FakeTransformer:
             ]
         )
 
+
 class FakeLoader:
+    """Fake loader used to verify that transformed data reaches the loading step."""
+
     def __init__(self):
+        """Store loaded data in memory for the test."""
         self.loaded_data = None
 
     def load(self, data):
+        """Capture the data that would normally be loaded into PostgreSQL."""
         self.loaded_data = data
 
+
 def test_pipeline_runs_full_etl_process():
+    """Test that the pipeline runs extract, transform, and load in sequence."""
     extractor = FakeExtractor()
     transformer = FakeTransformer()
     loader = FakeLoader()

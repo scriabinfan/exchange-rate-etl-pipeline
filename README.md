@@ -1,4 +1,5 @@
 ## Data Pipeline Architecture
+Objective is to replicate an actual ETL pipeline:
 
 The project follows an ELT-style architecture:
 
@@ -6,7 +7,7 @@ The project follows an ELT-style architecture:
 2. Python loads the raw data into PostgreSQL.
 3. dbt transforms the raw data into staging and mart models.
 4. dbt tests validate data quality.
-5. Streamlit will be used for dashboard visualization.
+5. Streamlit is used for dashboard visualization.
 
 ## dbt Models
 

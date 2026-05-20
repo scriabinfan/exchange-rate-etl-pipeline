@@ -6,7 +6,7 @@ from src.loader import PostgresLoader
 from src.pipeline import ETLPipeline
 
 def main():
-    config = AppConfig(base_currency="EUR")
+    config = AppConfig() # if wanna change base_currency, defaults to config settings in .env.example file
 
     extractor = ExchangeRateExtractor(config)
     transformer = ExchangeRateTransformer()
